@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.huefetch/huefetch",
+  "title": "HueFetch",
+  "description": "Pick colors from screenshots and websites, extract palettes, and check text contrast.",
+  "repository": {
+    "url": "https://github.com/True-North-Technology/huefetch",
+    "source": "github"
+  },
+  "websiteUrl": "https://huefetch.com/",
+  "version": "1.0.2",
+  "icons": [
+    {
+      "src": "https://huefetch.com/mark.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/True-North-Technology/huefetch/releases/download/v1.0.2/huefetch-1.0.2.mcpb",
+      "version": "1.0.2",
+      "fileSha256": "4fc59d32d582f197f80936f6ea91fa263748186520f52382de5b9b802d163538",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

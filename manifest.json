@@ -1,0 +1,101 @@
+{
+  "manifest_version": "0.4",
+  "name": "huefetch",
+  "display_name": "HueFetch",
+  "version": "1.0.2",
+  "description": "Pick colors from screenshots and websites, extract palettes, and check text contrast.",
+  "long_description": "Ask for a button by name or sample an exact pixel. HueFetch measures locally and returns HEX values. Choose a dedicated folder for approved images. Setup downloads the locked Python packages and Chromium. The separate installer offers optional photo object detection.",
+  "author": {
+    "name": "True North Technology",
+    "url": "https://github.com/True-North-Technology"
+  },
+  "homepage": "https://huefetch.com/",
+  "documentation": "https://github.com/True-North-Technology/huefetch#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/True-North-Technology/huefetch"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "launcher.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--frozen",
+        "--no-build",
+        "--python",
+        "3.13",
+        "launcher.py",
+        "--root",
+        "${user_config.images}"
+      ]
+    }
+  },
+  "user_config": {
+    "images": {
+      "type": "directory",
+      "title": "Approved images",
+      "description": "Choose a dedicated folder for PNG, JPEG, WebP and optional tokens.json files. Avoid your home folder.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.12.0 <3.15.0"
+    }
+  },
+  "keywords": [
+    "color picker",
+    "eyedropper",
+    "screenshot",
+    "palette",
+    "design tokens",
+    "contrast",
+    "brand colors",
+    "HEX",
+    "WCAG",
+    "CSS"
+  ],
+  "tools": [
+    {
+      "name": "element_color",
+      "description": "Measure the color of a named control in a screenshot or on a public website."
+    },
+    {
+      "name": "sample_color",
+      "description": "Read an exact pixel from an approved image."
+    },
+    {
+      "name": "extract_palette",
+      "description": "Get a color palette from an image, crop, mask or public page."
+    },
+    {
+      "name": "generate_palette",
+      "description": "Build a palette from a starting color."
+    },
+    {
+      "name": "contrast_pair",
+      "description": "Check the contrast of two HEX colors."
+    },
+    {
+      "name": "match_token",
+      "description": "Compare measured colors with design tokens."
+    },
+    {
+      "name": "check_text_contrast",
+      "description": "Check text contrast across the themes in a token file."
+    },
+    {
+      "name": "object_color",
+      "description": "Estimate object colors with the optional photo models. The separate website installer supplies this feature."
+    }
+  ]
+}
