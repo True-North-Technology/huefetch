@@ -19,7 +19,7 @@ HueFetch finds the button by its visible label. The sample returns **`#1163C6`**
 Use the [installer at huefetch.com](https://huefetch.com/) for Claude Code or Codex.
 Select **Install for AI** and choose your client. The installer includes a sample image and the English text reader.
 
-For a client that supports MCPB 0.4 and the uv runtime, download the [HueFetch bundle](https://github.com/True-North-Technology/huefetch/releases/download/v1.0.2/huefetch-1.0.2.mcpb).
+For a client that supports MCPB 0.4 and the uv runtime, download the [HueFetch bundle](https://github.com/True-North-Technology/huefetch/releases/download/v1.1.0/huefetch-1.1.0.mcpb).
 Open the file in your client and choose a dedicated image folder.
 Use macOS or Linux on arm64 or x86_64.
 The first launch downloads Python dependencies and Chromium. Linux also needs the [system libraries for Chromium](https://playwright.dev/python/docs/browsers).
@@ -55,9 +55,19 @@ HueFetch reads files directly inside that folder. It does not upload images to a
 Your AI client receives tool results and controls how it handles them.
 Use public HTTPS links without credentials or private query parameters.
 
+## Optional usage sharing
+
+The setting **Share successful tool calls** starts off. Leave it off to keep usage local.
+When you enable it, HueFetch sends the tool name, version, and two random codes after a successful call.
+One code identifies this installation. The other prevents duplicate counts.
+HueFetch excludes files, names, URLs, prompts, color values, and results.
+HueFetch clears coded activity older than 60 days on the next measured visit, tool report or report refresh.
+Disable the setting and restart your client to stop sharing.
+The website installer uses the optional `--share-usage` flag. See `SETUP.md` in the ZIP for removal instructions.
+
 ## Verify the release
 
-Compare the bundle with [SHA256SUMS](https://github.com/True-North-Technology/huefetch/releases/download/v1.0.2/SHA256SUMS).
+Compare the bundle with [SHA256SUMS](https://github.com/True-North-Technology/huefetch/releases/download/v1.1.0/SHA256SUMS).
 Run `python3 build.py` with Python 3.12 or newer to rebuild the bundle from the published installer.
 The script checks the installer checksum and copies only the listed files into the bundle.
 Read [server.json](server.json) for the package URL, transport and SHA-256 digest.

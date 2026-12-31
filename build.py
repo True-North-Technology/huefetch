@@ -12,9 +12,9 @@ VERSION = MANIFEST['version']
 ASSET = f'huefetch-{VERSION}.mcpb'
 WEBSITE = MANIFEST['homepage']
 REPO = MANIFEST['repository']['url']
-CHECKSUM = '0acd9f63ad10abb140ffebb667179a37f6f4d7282f08e42b657bc0165fa74e33'
+CHECKSUM = '7f392479ea9145db80179f2cca4f4daa6375ffeceae24db5c639845ee97bd7ca'
 FILES = (
-    'server.py', 'picker.py', 'elements.py', 'local_reader.py', 'screen.py',
+    'server.py', 'mcp_usage.py', 'picker.py', 'elements.py', 'local_reader.py', 'screen.py',
     'web_source.py', 'web_color.py', 'palette.py', 'palette-core.js',
     'objects.py', 'objects_setup.py', 'OBJECTS.md', 'pyproject.toml', 'uv.lock',
     'reader/tesseract-core-lstm.js', 'reader/tesseract-core-lstm.wasm',

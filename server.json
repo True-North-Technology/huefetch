@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://huefetch.com/",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "icons": [
     {
       "src": "https://huefetch.com/mark.svg",
@@ -18,9 +18,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/True-North-Technology/huefetch/releases/download/v1.0.2/huefetch-1.0.2.mcpb",
-      "version": "1.0.2",
-      "fileSha256": "4fc59d32d582f197f80936f6ea91fa263748186520f52382de5b9b802d163538",
+      "identifier": "https://github.com/True-North-Technology/huefetch/releases/download/v1.1.0/huefetch-1.1.0.mcpb",
+      "version": "1.1.0",
+      "fileSha256": "222d3900c545e8d7d00a831a7dada810476b186648ebfe4fa700fbe43e037516",
       "transport": {
         "type": "stdio"
       }

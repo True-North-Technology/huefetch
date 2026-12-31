@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "huefetch",
   "display_name": "HueFetch",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Pick colors from screenshots and websites, extract palettes, and check text contrast.",
   "long_description": "Ask for a button by name or sample an exact pixel. HueFetch measures locally and returns HEX values. Choose a dedicated folder for approved images. Setup downloads the locked Python packages and Chromium. The separate installer offers optional photo object detection.",
   "author": {
@@ -32,7 +32,10 @@
         "launcher.py",
         "--root",
         "${user_config.images}"
-      ]
+      ],
+      "env": {
+        "HUEFETCH_SHARE_USAGE": "${user_config.usage}"
+      }
     }
   },
   "user_config": {
@@ -41,6 +44,13 @@
       "title": "Approved images",
       "description": "Choose a dedicated folder for PNG, JPEG, WebP and optional tokens.json files. Avoid your home folder.",
       "required": true
+    },
+    "usage": {
+      "title": "Share successful tool calls",
+      "description": "Optional. Send the tool name, version, and random installation and call codes to HueFetch. Exclude files, prompts, and results.",
+      "type": "boolean",
+      "default": false,
+      "required": false
     }
   },
   "compatibility": {
