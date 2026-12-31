@@ -19,7 +19,7 @@ HueFetch finds the button by its visible label. The sample returns **`#1163C6`**
 Use the [installer at huefetch.com](https://huefetch.com/) for Claude Code or Codex.
 Select **Install for AI** and choose your client. The installer includes a sample image and the English text reader.
 
-For a client that supports MCPB 0.4 and the uv runtime, download the [HueFetch bundle](https://github.com/True-North-Technology/huefetch/releases/download/v1.2.0/huefetch-1.2.0.mcpb).
+For a client that supports MCPB 0.4 and the uv runtime, download the [HueFetch bundle](https://github.com/True-North-Technology/huefetch/releases/download/v1.3.0/huefetch-1.3.0.mcpb).
 Open the file in your client and choose a dedicated image folder.
 Use macOS or Linux on arm64 or x86_64.
 The first launch downloads Python dependencies and Chromium. Linux also needs the [system libraries for Chromium](https://playwright.dev/python/docs/browsers).
@@ -27,6 +27,36 @@ If your client starts only the entry point, HueFetch uses the bundled examples.
 Use the website installer to enable the optional photo models.
 
 The official MCP Registry name is `com.huefetch/huefetch`. This local server uses standard input and output.
+
+## Check a page against My Library
+
+1. Install HueFetch 1.3.0 or later and restart your AI app. Keep your images in a separate folder.
+2. Save a palette in a project in [My Library](https://huefetch.com/library). This workflow requires HueFetch Pro.
+3. Ask Claude, “Use HueFetch to connect a project from My Library. Show the approval link and reference.”
+4. Open the link yourself. Match the reference, choose the project and select **Connect project** within 10 minutes.
+5. Open the website repository in Claude Code. Replace the example URL, project and palette in this prompt.
+
+> Audit https://example.com/ with HueFetch. Use the Summer palette in the Coast project.
+> Check the desktop and mobile layouts. Fix confirmed differences in this repository. Preserve contrast.
+> Verify the updated page with HueFetch. Report unresolved colors and skipped elements. Do not deploy.
+
+Use `connect_library` once per project. Use `list_brand_palettes` to find exact names.
+Use `audit_brand` once for each page, screen size and theme.
+Give `verify_brand` the audit ID from the same MCP session within one hour.
+The tool reads the palette again. A new revision requires a fresh audit.
+Use the original URL. For a local preview, keep the original path, query and fragment.
+HueFetch rejects a different public site. Run a separate audit for a staging site.
+A preview verifies the preview only. For local development, start the server with a single approved `--local-origin`.
+For example, add `--local-origin http://127.0.0.1:3000` after the server arguments in your local MCP configuration.
+
+The audit checks visible solid text, backgrounds and borders in the default state.
+Review other states, images, gradients, ambiguous colors and incomplete checks separately.
+The MCP does not write site files. Your AI app needs permission to edit your repository.
+Each approval lets local HueFetch clients read current and future palettes in that project for 90 days.
+Disconnect a project in **My Library** under **AI access**. Access also requires an active plan.
+The local client keeps private credentials in `~/.local/share/huefetch/agent-links`. Never share this file.
+The service stores a hash of each credential. The browser receives a public reference.
+Your AI app receives the palette data and audit results. The page address and content stay outside the library service.
 
 ## Ask for a color
 
@@ -81,7 +111,7 @@ The saved stop overrides extension settings. Only remove `~/.local/share/huefetc
 
 ## Verify the release
 
-Compare the bundle with [SHA256SUMS](https://github.com/True-North-Technology/huefetch/releases/download/v1.2.0/SHA256SUMS).
+Compare the bundle with [SHA256SUMS](https://github.com/True-North-Technology/huefetch/releases/download/v1.3.0/SHA256SUMS).
 Run `python3 build.py` with Python 3.12 or newer to rebuild the bundle from the published installer.
 The script checks the installer checksum and copies only the listed files into the bundle.
 Read [server.json](server.json) for the package URL, transport and SHA-256 digest.
