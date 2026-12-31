@@ -5,7 +5,30 @@ import subprocess
 import sys
 
 
+def configure_usage():
+    """Use only the settings supplied by the host. Keep the region on this device."""
+    region = os.environ.pop('HUEFETCH_BUNDLE_REGION', '').strip().upper()
+    allowed = os.environ.pop('HUEFETCH_BUNDLE_REPORTING', '') in ('true', '1')
+    details = os.environ.pop('HUEFETCH_BUNDLE_DETAILS', '') in ('true', '1')
+    veto = os.environ.get('HUEFETCH_SHARE_USAGE', '').lower() in ('false', '0')
+    os.environ.pop('HUEFETCH_ANONYMOUS_USAGE', None)
+    os.environ['HUEFETCH_SHARE_USAGE'] = '0'
+    if veto or not allowed:
+        return
+    if details:
+        os.environ['HUEFETCH_SHARE_USAGE'] = 'true'
+        return
+    if region not in {'US', 'GB', 'UK', 'NL'}:
+        return
+    base = Path.home() / '.local/share/huefetch'
+    if os.path.lexists(base / '.managed') and not os.path.lexists(base / 'anonymous-usage'):
+        return
+    os.environ.pop('HUEFETCH_SHARE_USAGE')
+    os.environ['HUEFETCH_ANONYMOUS_USAGE'] = '1'
+
+
 def main():
+    configure_usage()
     if len(sys.argv) == 1:
         # Some hosts use the entry point without the configured arguments.
         sys.argv.extend(['--root', str(Path(__file__).resolve().parent / 'examples')])

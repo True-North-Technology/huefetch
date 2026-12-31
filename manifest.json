@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "huefetch",
   "display_name": "HueFetch",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Pick colors from screenshots and websites, extract palettes, and check text contrast.",
   "long_description": "Ask for a button by name or sample an exact pixel. HueFetch measures locally and returns HEX values. Choose a dedicated folder for approved images. Setup downloads the locked Python packages and Chromium. The separate installer offers optional photo object detection.",
   "author": {
@@ -34,7 +34,9 @@
         "${user_config.images}"
       ],
       "env": {
-        "HUEFETCH_SHARE_USAGE": "${user_config.usage}"
+        "HUEFETCH_BUNDLE_REGION": "${user_config.region}",
+        "HUEFETCH_BUNDLE_REPORTING": "${user_config.reporting}",
+        "HUEFETCH_BUNDLE_DETAILS": "${user_config.usage}"
       }
     }
   },
@@ -45,12 +47,25 @@
       "description": "Choose a dedicated folder for PNG, JPEG, WebP and optional tokens.json files. Avoid your home folder.",
       "required": true
     },
+    "region": {
+      "title": "Country for usage settings",
+      "type": "string",
+      "required": false,
+      "description": "Optional. Enter US, GB or NL for local defaults. Leave blank to start with anonymous counts off. Reports exclude this setting."
+    },
+    "reporting": {
+      "title": "Allow usage reports",
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Uncheck to stop. In US, GB and NL, HueFetch counts successful tools and daily activity to improve tools. No IDs or content. The host can log IP addresses."
+    },
     "usage": {
-      "title": "Share successful tool calls",
-      "description": "Optional. Send the tool name, version, and random installation and call codes to HueFetch. Exclude files, prompts, and results.",
+      "title": "Send detailed reports instead",
       "type": "boolean",
       "default": false,
-      "required": false
+      "required": false,
+      "description": "Optional in any region. Send the tool name, version and random installation and call codes. Requires Allow usage reports."
     }
   },
   "compatibility": {

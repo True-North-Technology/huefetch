@@ -19,7 +19,7 @@ HueFetch finds the button by its visible label. The sample returns **`#1163C6`**
 Use the [installer at huefetch.com](https://huefetch.com/) for Claude Code or Codex.
 Select **Install for AI** and choose your client. The installer includes a sample image and the English text reader.
 
-For a client that supports MCPB 0.4 and the uv runtime, download the [HueFetch bundle](https://github.com/True-North-Technology/huefetch/releases/download/v1.1.0/huefetch-1.1.0.mcpb).
+For a client that supports MCPB 0.4 and the uv runtime, download the [HueFetch bundle](https://github.com/True-North-Technology/huefetch/releases/download/v1.2.0/huefetch-1.2.0.mcpb).
 Open the file in your client and choose a dedicated image folder.
 Use macOS or Linux on arm64 or x86_64.
 The first launch downloads Python dependencies and Chromium. Linux also needs the [system libraries for Chromium](https://playwright.dev/python/docs/browsers).
@@ -57,17 +57,31 @@ Use public HTTPS links without credentials or private query parameters.
 
 ## Optional usage sharing
 
-The setting **Share successful tool calls** starts off. Leave it off to keep usage local.
-When you enable it, HueFetch sends the tool name, version, and two random codes after a successful call.
-One code identifies this installation. The other prevents duplicate counts.
-HueFetch excludes files, names, URLs, prompts, color values, and results.
-HueFetch clears coded activity older than 60 days on the next measured visit, tool report or report refresh.
-Disable the setting and restart your client to stop sharing.
-The website installer uses the optional `--share-usage` flag. See `SETUP.md` in the ZIP for removal instructions.
+Uncheck **Allow usage reports** in the extension settings to stop reporting. Restart the client.
+Leave **Country for usage settings** blank to keep anonymous counts off.
+Enter US, GB or NL to use that region’s default. New setups in those regions start with anonymous counts on.
+Your client keeps this setting locally. HueFetch uses the totals only to improve the tools.
+
+After successful calls, HueFetch sends tool totals and a daily activity category to huefetch.com.
+The request includes today’s UTC date. The previous date stays on the device.
+HueFetch uses the last report date on your device to identify first use and returns within 30 days.
+The service stores daily totals. Anonymous reports exclude IDs, country, files, URLs, prompts, colors and results.
+The host can log IP addresses for network operations. HueFetch keeps these logs separate from analytics.
+The optional **Send detailed reports instead** setting adds the version and random installation and call codes.
+Only this setting links activity across days. It starts off.
+HueFetch clears data older than 60 days on the next measured visit, report or refresh.
+
+To block all reports from version 1.2.0 or later, run the following command.
+
+```sh
+mkdir -p ~/.local/share/huefetch && touch ~/.local/share/huefetch/usage-off
+```
+
+The saved stop overrides extension settings. Only remove `~/.local/share/huefetch/usage-off` to resume your chosen setting.
 
 ## Verify the release
 
-Compare the bundle with [SHA256SUMS](https://github.com/True-North-Technology/huefetch/releases/download/v1.1.0/SHA256SUMS).
+Compare the bundle with [SHA256SUMS](https://github.com/True-North-Technology/huefetch/releases/download/v1.2.0/SHA256SUMS).
 Run `python3 build.py` with Python 3.12 or newer to rebuild the bundle from the published installer.
 The script checks the installer checksum and copies only the listed files into the bundle.
 Read [server.json](server.json) for the package URL, transport and SHA-256 digest.

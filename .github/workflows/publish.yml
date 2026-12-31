@@ -1,0 +1,55 @@
+name: Publish HueFetch
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Verified version from the manifest
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: huefetch-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'True-North-Technology/huefetch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check the public revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git init --quiet
+          git fetch --quiet --no-tags --depth=1 https://github.com/True-North-Technology/huefetch.git refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(jq -r '.version' manifest.json)" = "$VERSION"
+          test "$(jq -r '.author.name' manifest.json)" = 'True North Technology'
+      - name: Rebuild and verify the public bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I build.py
+          cmp server.json dist/server.json
+          cd dist
+          sha256sum --check SHA256SUMS
+          asset="huefetch-$VERSION.mcpb"
+          test "$(sha256sum "$asset" | cut -d ' ' -f 1)" = "$(jq -r '.packages[0].fileSha256' server.json)"
+          test "$(jq -r '.packages[0].identifier' server.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$asset"
+      - name: Publish from True North Technology
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "HueFetch $VERSION" \
+            --notes "True North Technology publishes HueFetch. New setups in supported regions start with anonymous tool counts on. Uncheck **Allow usage reports** to opt out. [See the privacy controls](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/README.md#optional-usage-sharing). Verify the bundle against SHA256SUMS." \
+            "dist/huefetch-$VERSION.mcpb" dist/SHA256SUMS
